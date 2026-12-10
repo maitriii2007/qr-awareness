@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Oh My Fraud</title>
+<meta name="claude:search" content="A fake hacking simulation page called Oh My Fraud. It shows scrolling green terminal text such as scanning device and accessing photos, then a fake hacked message. It looks like a dark hacker terminal and is a harmless prank-style demo that never touches the visitor's device.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<style>
+:root{--bg:#050805;--fg:#2cff6b;--red:#ff2b2b;--dim:#1a7a3a;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--fg);font-family:"Courier New",ui-monospace,Menlo,monospace;display:flex;flex-direction:column;align-items:center;padding:24px 18px;overflow-x:hidden}
+h1{margin:8px 0 24px;font-size:clamp(28px,8vw,48px);letter-spacing:2px;text-shadow:0 0 12px var(--fg);user-select:none;-webkit-user-select:none;text-align:center}
+#term{width:100%;max-width:560px;font-size:clamp(16px,4.6vw,22px);line-height:1.9}
+#term div{opacity:0;animation:in .3s forwards}
+@keyframes in{to{opacity:1}}
+.bar{width:100%;max-width:560px;height:10px;border:1px solid var(--fg);margin-top:22px}
+.bar i{display:block;height:100%;width:0;background:var(--fg);transition:width .5s linear}
+#boom{display:none;position:fixed;inset:0;background:#120000;color:var(--red);flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;animation:flash .5s 4}
+#boom.show{display:flex}
+#boom h2{font-size:clamp(28px,9vw,54px);margin:0 0 14px;text-shadow:0 0 16px var(--red)}
+#boom p{font-size:clamp(18px,5vw,26px);margin:0}
+@keyframes flash{50%{background:#3a0000}}
+#reveal{display:none;position:fixed;inset:0;background:#0a0a0a;color:#fff;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;font-family:system-ui,sans-serif;z-index:5}
+#reveal.show{display:flex}
+#reveal h3{color:var(--fg);font-size:28px;margin:0 0 14px}
+#reveal p{font-size:20px;line-height:1.5;max-width:480px;margin:6px 0}
+</style>
+</head>
+<body>
+<h1 id="title">OH MY FRAUD</h1>
+<div id="term"></div>
+<div class="bar"><i id="fill"></i></div>
+
+<div id="boom"><h2>Congrats!</h2><p>Your Phone is hacked...</p></div>
+
+<div id="reveal">
+  <h3>Just kidding.</h3>
+  <p>This was only a simulation. Nothing on your phone was accessed.</p>
+  <p>Think before you scan unknown QR codes.</p>
+</div>
+
+<script>
+(function(){
+  var steps=["Scanning device...","Checking passwords...","Accessing photos...","Reading messages...","Copying contacts...","Uploading data..."];
+  var term=document.getElementById("term"),fill=document.getElementById("fill"),i=0;
+  function next(){
+    if(i>=steps.length){setTimeout(function(){document.getElementById("boom").className="show"},900);return;}
+    var d=document.createElement("div");
+    d.textContent="> "+steps[i];
+    term.appendChild(d);
+    i++;
+    fill.style.width=Math.round(i/steps.length*100)+"%";
+    setTimeout(next,1400);
+  }
+  setTimeout(next,600);
+
+  /* Hidden reveal for the instructor: tap the title 3 times quickly. */
+  var taps=[],r=document.getElementById("reveal");
+  document.getElementById("title").addEventListener("click",function(){
+    var now=Date.now();
+    taps=taps.filter(function(t){return now-t<2000});
+    taps.push(now);
+    if(taps.length>=3){r.className=r.className?"":"show";taps=[];}
+  });
+  r.addEventListener("click",function(){r.className="";});
+})();
+</script>
+</body>
+</html>
